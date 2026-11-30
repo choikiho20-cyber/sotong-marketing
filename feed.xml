@@ -6,6 +6,13 @@
     <description>소통마케팅센터 블로그</description>
     <language>ko</language>
     <item>
+      <title>소통마케팅센터 제천 회의실 대관 가격, 시설, 예약 방법 안내</title>
+      <link>https://sotongmk.com/posts/42.html</link>
+      <guid>https://sotongmk.com/posts/42.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+      <description>제천에서 회의실이나 세미나 공간이 필요하다면, 소통마케팅센터 2층 공간임대를 참고하시면 됩니다.</description>
+    </item>
+    <item>
       <title>소통마케팅센터 - 보험설계사 개인 홈페이지, 회사 페이지와 다른 점 7가지</title>
       <link>https://sotongmk.com/posts/41.html</link>
       <guid>https://sotongmk.com/posts/41.html</guid>
@@ -207,13 +214,6 @@
       <guid>https://sotongmk.com/posts/13.html</guid>
       <pubDate>Mon, 12 Oct 2026 09:00:00 +0900</pubDate>
       <description>홈페이지를 만들어 놓고도 구글과 챗GPT 모두에서 검색되지 않는 사이트가 생각보다 많습니다. 이제 고객은 네이버·구글뿐 아니라 챗GPT, 퍼플렉시티 같은 AI에게 먼저 물어보고 업체를 고릅니다. 소통마케팅센터는 충북 제천에서 검색엔진·AI 최적화 구조의 홈페이지 설계와</description>
-    </item>
-    <item>
-      <title>Claude에 힉스필드 연결하는 방법 (2026년 10월 기준)</title>
-      <link>https://sotongmk.com/posts/12.html</link>
-      <guid>https://sotongmk.com/posts/12.html</guid>
-      <pubDate>Mon, 12 Oct 2026 09:00:00 +0900</pubDate>
-      <description>Claude 대화창에서 &quot;이 장면 영상으로 만들어줘&quot; 한마디로 힉스필드 생성 기능을 바로 쓰는 방법이 있습니다. 커스텀 커넥터 하나만 추가하면 됩니다. API 키 발급 과정 없이 힉스필드 계정 로그인 승인만으로 연결이 끝나며, 생성할 때마다 요금제 크레딧이 차감되는 구</description>
     </item>
   </channel>
 </rss>
