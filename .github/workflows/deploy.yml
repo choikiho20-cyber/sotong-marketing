@@ -22,6 +22,8 @@ jobs:
         run: |
           mkdir dist
           git ls-files -z | grep -zv -e '^\.github/' -e '^\.gitignore$' -e '^CNAME$' | xargs -0 cp --parents -t dist
+      - name: 주소에서 .html 떼기 (canonical·사이트맵·og·JSON-LD — Cloudflare 308 대응, 12/3)
+        run: python3 .github/clean_urls.py dist
       - name: Cloudflare Pages 에 올리기
         if: env.CF != ''
         # 바깥 액션 대신 wrangler 를 판 고정으로 직접 실행(11/19 wrangler-action 이 npm 확인 단계에서 실패)
