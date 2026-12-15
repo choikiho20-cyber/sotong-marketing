@@ -6,6 +6,13 @@
     <description>소통마케팅센터 블로그</description>
     <language>ko</language>
     <item>
+      <title>소통마케팅센터 회의실 1인 대여 가격 완벽 정리 (제천/단양/영월/원주)</title>
+      <link>https://sotongmk.com/posts/63.html</link>
+      <guid>https://sotongmk.com/posts/63.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <description>회의실을 1인이나 소규모로 대여할 때 가격은 보통 인원 수 기준으로 책정됩니다.</description>
+    </item>
+    <item>
       <title>소통마케팅센터 소상공인 마케팅 교육 비용 완벽 가이드 (2025)</title>
       <link>https://sotongmk.com/posts/62.html</link>
       <guid>https://sotongmk.com/posts/62.html</guid>
@@ -207,13 +214,6 @@
       <guid>https://sotongmk.com/posts/34.html</guid>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
       <description>인스타 릴스 댓글에 자동으로 디엠을 보내고 팔로우까지 확인하는 구조를, 소통마케팅센터가 유료 자동화 툴 없이 직접 서버로 만들어 2026년 11월 25일 하루 동안 실제로 돌려본 기록입니다.</description>
-    </item>
-    <item>
-      <title>인스타 댓글 자동 DM 설정 방법 - 메타 앱 6단계와 막히는 함정 3가지 (2026년 새 화면)</title>
-      <link>https://sotongmk.com/posts/33.html</link>
-      <guid>https://sotongmk.com/posts/33.html</guid>
-      <pubDate>Wed, 25 Nov 2026 09:00:00 +0900</pubDate>
-      <description>인스타 댓글에 자동으로 DM을 보내려면 메타 개발자 사이트에서 앱을 만들고, Instagram 테스터 등록, 광고 권한을 뺀 구성 만들기, 액세스 토큰·앱 시크릿 발급, 웹훅 등록과 comments 구독까지 6단계를 거치면 됩니다.</description>
     </item>
   </channel>
 </rss>
