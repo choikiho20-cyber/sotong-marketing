@@ -21,7 +21,8 @@ jobs:
       - name: 올릴 파일만 dist 로 (저장소 설정 파일 제외)
         run: |
           mkdir dist
-          git ls-files -z | grep -zv -e '^\.github/' -e '^\.gitignore$' -e '^CNAME$' | xargs -0 cp --parents -t dist
+          # functions/·wrangler.toml 은 wrangler 가 이 폴더에서 직접 읽어 올린다(12/15 소통아카데미 신청서). 서버 코드·스키마·검사 파일은 사이트로 서빙하지 않는다.
+          git ls-files -z | grep -zv -e '^\.github/' -e '^\.gitignore$' -e '^CNAME$' -e '^functions/' -e '^wrangler\.toml$' -e '^schema\.sql$' | xargs -0 cp --parents -t dist
       - name: 주소에서 .html 떼기 (canonical·사이트맵·og·JSON-LD — Cloudflare 308 대응, 12/3)
         run: python3 .github/clean_urls.py dist
       - name: Cloudflare Pages 에 올리기

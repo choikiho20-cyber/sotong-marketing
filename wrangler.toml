@@ -1,0 +1,11 @@
+# 소통 홈페이지(Cloudflare Pages 프로젝트 sotong-marketing) — 신청서 저장용 D1 바인딩.
+# Actions deploy.yml 이 이 폴더에서 `wrangler pages deploy dist` 를 돌리고, 그때 루트 functions/ 가 같이 올라간다.
+# 이 파일·functions/·schema.sql 은 dist 로 복사하지 않는다(deploy.yml 제외 목록).
+name = "sotong-marketing"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sotong-academy"
+database_id = "19e3345b-89bf-41f2-81e8-7ce5ee6ede44"
