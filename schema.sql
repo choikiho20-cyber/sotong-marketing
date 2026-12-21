@@ -17,3 +17,12 @@ CREATE TABLE IF NOT EXISTS applications (
 );
 CREATE TABLE IF NOT EXISTS rl (ip TEXT NOT NULL, ts TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS rl_ip_ts ON rl (ip, ts);
+-- 12/21 첫 화면 무료 검색·AI 노출 진단 신청 (functions/api/diagnose.js)
+CREATE TABLE IF NOT EXISTS diagnoses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT NOT NULL,
+  name TEXT NOT NULL, area TEXT NOT NULL, job TEXT NOT NULL,
+  site TEXT, phone TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT '실측 대기',
+  ip TEXT, test INTEGER NOT NULL DEFAULT 0
+);
