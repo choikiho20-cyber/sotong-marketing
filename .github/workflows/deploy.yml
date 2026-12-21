@@ -23,6 +23,8 @@ jobs:
           mkdir dist
           # functions/·wrangler.toml 은 wrangler 가 이 폴더에서 직접 읽어 올린다(12/15 소통아카데미 신청서). 서버 코드·스키마·검사 파일은 사이트로 서빙하지 않는다.
           git ls-files -z | grep -zv -e '^\.github/' -e '^\.gitignore$' -e '^CNAME$' -e '^functions/' -e '^wrangler\.toml$' -e '^schema\.sql$' | xargs -0 cp --parents -t dist
+      - name: 첫 화면 글 수(data-posts)를 posts.json 개수로 (12/21, 글해줌 새 글마다 자동)
+        run: python3 -c "import json,re;n=len(json.load(open('posts.json',encoding='utf-8')));p='dist/index.html';s=open(p,encoding='utf-8').read();open(p,'w',encoding='utf-8').write(re.sub(r'(data-posts>)\d+',lambda m:m.group(1)+str(n),s));print('posts',n)"
       - name: 주소에서 .html 떼기 (canonical·사이트맵·og·JSON-LD — Cloudflare 308 대응, 12/3)
         run: python3 .github/clean_urls.py dist
       - name: Cloudflare Pages 에 올리기
