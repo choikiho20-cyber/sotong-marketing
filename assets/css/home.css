@@ -29,7 +29,7 @@ p{margin:0}
 .ink{background:var(--ink);color:var(--on-ink)}
 .paper{background:var(--paper);color:var(--on-paper)}
 .paper .mute{color:var(--mute-paper)} .ink .mute{color:var(--mute-ink)}
-.sec{padding:clamp(96px,13vw,180px) 0}
+.sec{padding:clamp(80px,9vw,140px) 0}
 
 /* 장 머리 — 번호 + 큰 동사 */
 .ch{display:flex;align-items:baseline;gap:18px;font:700 15px/1 var(--body);letter-spacing:0;margin-bottom:28px}
@@ -52,7 +52,7 @@ p{margin:0}
 
 /* ── 머리 ── */
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s var(--ease),backdrop-filter .4s}
-.hdr.is-solid{background:rgba(18,15,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-ink)}
+.hdr.is-solid{background:rgba(18,15,14,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-ink)}
 .hdr__in{display:flex;align-items:center;gap:36px;height:76px}
 .hdr__logo img{width:104px}
 .hdr__nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:600}
@@ -156,6 +156,7 @@ p{margin:0}
 /* ── 02 쌓는다 ── */
 .grow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px);align-items:center}
 .grow__num{font:800 clamp(140px,22vw,340px)/.8 var(--display);letter-spacing:-.07em;color:var(--brand)}
+.grow__num i{font-style:normal;font-size:.26em;letter-spacing:-.02em;margin-left:.06em}
 .grow__num small{display:block;font:600 16px/1.5 var(--body);letter-spacing:0;color:var(--mute-ink);margin-top:24px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(72px,9vw,130px)}
 .trio>div{border:1px solid var(--line-ink);border-radius:20px;padding:30px;transition:border-color .4s,background .4s}
