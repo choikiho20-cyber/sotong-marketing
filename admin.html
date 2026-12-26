@@ -425,7 +425,14 @@ function swapHours(t,o,n){
 function clean(html){
   const t=document.createElement('template'); t.innerHTML=html;
   t.content.querySelectorAll('script,style,object,embed').forEach(n=>n.remove());
-  t.content.querySelectorAll('iframe').forEach(n=>{if(!/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{6,20}$/.test(n.getAttribute('src')||''))n.remove()});
+  t.content.querySelectorAll('iframe').forEach(n=>{   // 유튜브만, 속성은 새로 만들어 붙인다(srcdoc 등 끼워 넣기 차단)
+    const m=(n.getAttribute('src')||'').match(/^https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{6,20})$/);
+    if(!m) return n.remove();
+    const f=document.createElement('iframe');
+    f.setAttribute('src','https://www.youtube-nocookie.com/embed/'+m[1]); f.setAttribute('title',(n.getAttribute('title')||'영상').slice(0,120));
+    f.setAttribute('loading','lazy'); f.setAttribute('allow','encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen','');
+    n.replaceWith(f);
+  });
   t.content.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{
     if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value)||a.name==='data-sel'||a.name==='contenteditable') n.removeAttribute(a.name)}));
   return t.innerHTML;

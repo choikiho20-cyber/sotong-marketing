@@ -19,14 +19,37 @@ export function sniff(b) {
   return null;
 }
 
+// 그 사람의 역할이 아니라 「이 열쇠로 이 저장소에 쓸 수 있나」를 본다: 쓰기 권한이 있어야만 되는 blob 만들기를 시켜 본다.
+// 내용이 늘 같아 GitHub 안에서 같은 blob 하나로 합쳐진다(저장소가 커지지 않음, 어디에도 연결되지 않음).
 async function canWrite(token) {
   if (!/^[A-Za-z0-9_]{20,255}$/.test(token)) return false;
-  const r = await fetch(`https://api.github.com/repos/${REPO}`, {
-    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "User-Agent": "sotongmk-media" },
+  const r = await fetch(`https://api.github.com/repos/${REPO}/git/blobs`, {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "User-Agent": "sotongmk-media", "content-type": "application/json" },
+    body: JSON.stringify({ content: "sotongmk media upload check", encoding: "utf-8" }),
   });
-  if (!r.ok) return false;
-  const d = await r.json();
-  return d?.permissions?.push === true;
+  return r.status === 201;
+}
+
+// 휴대폰 영상의 찍은 위치·기기 정보(moov·trak 안 udta·meta 상자)는 이름을 free 로 바꿔 재생기가 건너뛰게 한다.
+// 이름은 free, 속은 0으로 채워 파일 안에서도 지운다. 크기는 그대로라 영상 자체는 안 바뀐다. 상자 구조가 이상하면 null → 올리지 않는다.
+export function stripMp4Meta(b) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const type = (o) => String.fromCharCode(b[o + 4], b[o + 5], b[o + 6], b[o + 7]);
+  const walk = (start, end, depth) => {
+    for (let o = start; o + 8 <= end; ) {
+      let size = dv.getUint32(o), head = 8;
+      if (size === 1) { if (o + 16 > end) return false; size = Number(dv.getBigUint64(o + 8)); head = 16; }
+      else if (size === 0) size = end - o;
+      if (size < head || o + size > end) return false;
+      const t = type(o);
+      if (depth > 0 && (t === "udta" || t === "meta")) { b.set([0x66, 0x72, 0x65, 0x65], o + 4); b.fill(0, o + head, o + size); }   // 이름은 free, 속 내용(위치 숫자)은 0으로
+      else if (t === "moov" || t === "trak") { if (!walk(o + head, o + size, depth + 1)) return false; }
+      o += size;
+    }
+    return true;
+  };
+  return walk(0, b.length, 0) ? b : null;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -42,6 +65,7 @@ export async function onRequestPost({ request, env }) {
   if (!kind) return json({ error: "사진(JPG·PNG·WebP)이나 영상(MP4·WebM)만 올릴 수 있습니다." }, 415);
   const [k, ext, type] = kind;
   if (buf.length > (k === "p" ? MAX_IMG : MAX_VID)) return json({ error: "파일이 너무 큽니다." }, 413);
+  if (ext === "mp4" && !stripMp4Meta(buf)) return json({ error: "영상 파일을 읽지 못했습니다. 다른 영상으로 해 주세요." }, 415);
 
   const rand = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
   const key = `${k}/${new Date().toISOString().slice(0, 7).replace("-", "")}/${rand}.${ext}`;
