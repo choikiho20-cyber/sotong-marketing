@@ -563,6 +563,8 @@ a.track__act:hover{border-color:var(--ink)}
 .blog-post-content strong{color:var(--paper)}
 .blog-post-content a{color:var(--brand);border-bottom:1px solid rgba(255,27,90,.4)}
 .blog-post-content img{width:100%;height:auto;border-radius:12px;margin:8px 0 22px}
+.blog-post-content video,.blog-post-content iframe{display:block;width:100%;max-height:85vh;height:auto;border:0;border-radius:12px;margin:8px 0 22px;background:#000}
+.blog-post-content iframe{aspect-ratio:16/9}
 .blog-post-content ul,.blog-post-content ol{margin:0 0 20px;padding-left:20px}
 .blog-post-content li{margin-bottom:8px}
 .blog-post-content table{

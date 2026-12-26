@@ -9,3 +9,8 @@ compatibility_date = "2026-11-01"
 binding = "DB"
 database_name = "sotong-academy"
 database_id = "19e3345b-89bf-41f2-81e8-7ce5ee6ede44"
+
+# 12/26 관리 화면 사진·영상 창고 — functions/api/media.js 가 씀, 주소는 https://media.sotongmk.com (R2 사용자 도메인)
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "sotong-media"

@@ -58,3 +58,12 @@
     }
   });
 })();
+
+/* 12/26 공지 띠 닫기 — 같은 띠 번호는 다시 안 보임 */
+(() => {
+  const x = document.querySelector("[data-band-close]");
+  if (x) x.addEventListener("click", () => {
+    document.documentElement.classList.remove("band-on");
+    try { localStorage.setItem("band-insurance-closed", document.querySelector(".band").dataset.v || "1"); } catch (e) {}
+  });
+})();
